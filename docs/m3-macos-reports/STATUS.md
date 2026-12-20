@@ -10,3 +10,6 @@ Resume instructions: read README, AUDIT, ROADMAP, this file and root AGENTS.md; 
 
 ### Checkpoint M3.0-A
 Initial helper/client inspection recorded in AUDIT.md. Next bounded block: verify pinned Metal feature and upstream Meetily implementation; then inspect runtime paths/model manager. No code changes or tests. M3.0 remains IN PROGRESS.
+
+### Checkpoint M3.0-B
+Pinned Metal feature confirmed in docs.rs; upstream Meetily manifest and CI inspected; macOS deployment-target risk recorded. No build or code change. Next M3.0-C: runtime path module and report_model_manager.py; later finish upstream summary engine and packaging/CI audit. M3.0 remains IN PROGRESS.
