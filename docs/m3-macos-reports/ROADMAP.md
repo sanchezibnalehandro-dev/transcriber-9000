@@ -7,3 +7,6 @@
 - M3.5: Windows and macOS CI regression; real SHORT and LONG semantic acceptance (no invented decisions/actions/owners/deadlines/numbers; broad recall); test both models, context overflow, failure and no-overwrite. Physical Mac Finder launch, download, Metal, report and existing transcription. Record machine specs, memory, timing. No private fixtures committed.
 - M3.6: PR review and explicit approval before merge; release only after acceptance. Keep backup/history.
 No step marked PASS without recorded evidence. If physical hardware unavailable, mark blocked, not passed.
+
+### Additional native compatibility gate (M3.0-B)
+M3.1/M3.2/M3.4: verify app minimum OS, align Rust/CMake deployment targets, inspect vtool/otool/nm and Metal symbol availability (Meetily #917), validate linked libraries and real launch on minimum supported macOS. Do not claim support based on newer CI runner alone.
