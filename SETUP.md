@@ -50,6 +50,8 @@ tools\ffmpeg\bin\ffmpeg.exe
 
 При первом запуске откройте раздел `Настройки` и скачайте нужную модель Whisper. Для начала обычно достаточно `base` или `small`.
 
+Для локальных AI-отчётов в Windows через GUI в Настройках скачайте, проверьте и выберите модель Qwen: Recommended 9B (6,17 ГБ) или Lightweight 4B (3,01 ГБ, более низкое качество). Менеджер хранит модели в `%LOCALAPPDATA%\Transcriber 9000\models`, проверяет размер и SHA-256. Это не заменяет установку helper, если приложение запускается из исходников (см. следующий раздел). В готовых Windows Installer/Portable RC helper входит в поставку; см. [README_INSTALLER.txt](README_INSTALLER.txt) и [README_PORTABLE.txt](README_PORTABLE.txt).
+
 ## 5. Подготовить backend AI-отчёта
 
 Этот шаг подготавливает локальный AI/report backend v1 для GUI и CLI. После успешной TXT-транскрипции GUI автоматически использует готовый CUDA path. CPU остаётся явным медленным fallback; для SRT-only результата AI report не запускается.
@@ -70,7 +72,7 @@ $env:CARGO_TARGET_DIR = ".cache\llama-helper-cuda"
 cargo build --manifest-path ".\llama-helper\Cargo.toml" --release --features cuda
 ```
 
-Скачайте только этот production-candidate artifact в `models\report`:
+Для отдельного ручного CLI-запуска (не через менеджер моделей GUI) скачайте рекомендуемый production-candidate artifact в `models\report`:
 
 ```text
 Repository: bartowski/Qwen_Qwen3.5-9B-GGUF
