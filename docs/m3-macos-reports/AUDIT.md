@@ -16,3 +16,8 @@ Remaining audit: inspect AI_REPORT_STATUS, Rust source and Cargo.lock, llama_hel
 - Cargo.lock pins llama-cpp-2 and sys dependency; no upgrade approved. Verify Metal feature upstream before edits.
 - AI_REPORT_STATUS_2026-09-07.md: 9B accepted production candidate; 4B LONG failed semantic acceptance, retain only lightweight alternative. Preserve direct route and 32768 context contract; memory constraints must be explicit.
 - No build or runtime test performed. Upstream Meetily and dependency feature verification remain pending.
+
+## M3.0-B — upstream Metal reconnaissance (2026-12-20)
+Verified exact pinned llama-cpp-2 0.1.156 exposes metal -> llama-cpp-sys-2/metal: https://docs.rs/crate/llama-cpp-2/0.1.156/features . Proposed additive feature metal = ["llama-cpp-2/metal"], retain existing CUDA and CPU, no dependency upgrade. Proposed command: cargo build --locked --release --manifest-path llama-helper/Cargo.toml --features metal. Not executed.
+Meetily inspected Cargo manifest (web snapshot pins 0.1.146): https://github.com/Zackriya-Solutions/meetily/blob/main/llama-helper/Cargo.toml and CI https://github.com/Zackriya-Solutions/meetily/blob/main/.github/workflows/build-devtest.yml ; explicit metal feature for macOS sidecar. This supports approach, not proof of our runtime. Full upstream summary engine inspection remains pending.
+Risk: upstream open issue https://github.com/Zackriya-Solutions/meetily/issues/917 reports strong import of macOS 15-only MTLResidencySetDescriptor when building for older OS. Applicability to our 0.1.156 unverified. Align MACOSX_DEPLOYMENT_TARGET and CMAKE_OSX_DEPLOYMENT_TARGET with existing app minimum (verify first); inspect vtool, otool, nm imports; test on actual minimum supported OS. No claim of fix or reproduction.
