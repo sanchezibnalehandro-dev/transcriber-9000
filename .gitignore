@@ -1,4 +1,8 @@
 .venv/
+.build-tools/
+.release-input/
+.release-staging/
+.release-staging-macos/
 .cache/
 .agents/
 .codex/
@@ -11,8 +15,16 @@ output/
 *.pt
 *.pt.download
 
+llama-helper/target/
+models/
+tools/
+
 tools/ffmpeg/bin/*.exe
 tools/ffmpeg/bin/*.dll
 
 *.log
 *.tmp
+
+build/
+dist/
+*.spec~
