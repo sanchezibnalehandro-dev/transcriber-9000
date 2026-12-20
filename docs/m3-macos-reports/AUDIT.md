@@ -9,3 +9,10 @@ Baseline: 3e1e3c29416e588d1c89848d80c9690a8dc06c16, inspected 2026-12-20.
 - AGENTS.md: preserve shared architecture and semantic acceptance; do not restore old evidence pipelines.
 - Old feature/macos-reports-m3 diverges (1 ahead, 18 behind main); only unique file .github/workflows/m3-macos-report-helper.yml, 69 lines. Workflow builds CPU helper and tests ping/shutdown JSONL, architecture/signature. No evidence of real Qwen inference or Metal from workflow contents alone. Do not merge wholesale.
 Remaining audit: inspect AI_REPORT_STATUS, Rust source and Cargo.lock, llama_helper_client.py, report_model_manager.py, runtime path module, macOS packaging/spec and CI, tests and fixtures; verify old workflow run results; inspect upstream Meetily per AGENTS.md and pinned dependency feature support. Code search returned no results; direct file reads worked. No tests run in this audit.
+
+## M3.0-A — helper/client inspection
+- llama-helper/src/main.rs: 148 initializes LlamaBackend; 192 uses with_n_gpu_layers(gpu_layers), no CUDA-specific selection at that call. 229–234 configures context and batch; 248–254 rejects overflow. Existing protocol accepts gpu_layers, so Metal may reuse it without wire changes. Actual offload still requires proof.
+- llama_helper_client.py: 124–125 forwards context_size/gpu_layers; 208–224 subprocess launch has Windows-specific creation flag path; inspect full launch block in implementation. No separate Mac client justified.
+- Cargo.lock pins llama-cpp-2 and sys dependency; no upgrade approved. Verify Metal feature upstream before edits.
+- AI_REPORT_STATUS_2026-09-07.md: 9B accepted production candidate; 4B LONG failed semantic acceptance, retain only lightweight alternative. Preserve direct route and 32768 context contract; memory constraints must be explicit.
+- No build or runtime test performed. Upstream Meetily and dependency feature verification remain pending.
