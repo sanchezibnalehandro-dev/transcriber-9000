@@ -2,7 +2,7 @@ name: macOS arm64 release candidate
 
 on:
   pull_request:
-    branches: [work/crossplatform-20261013]
+    branches: [main, work/crossplatform-20261013]
   workflow_dispatch:
 
 permissions:
